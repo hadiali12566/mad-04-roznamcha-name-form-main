@@ -1,0 +1,45 @@
+
+import 'package:material_ui/material_ui.dart';
+
+import 'screens/home_screen.dart';
+import 'screens/name_form_screen.dart';
+import 'screens/welcome_screen.dart';
+
+class AppFlow extends StatefulWidget {
+  const AppFlow({super.key});
+
+  @override
+  State<AppFlow> createState() => _AppFlowState();
+}
+
+class _AppFlowState extends State<AppFlow> {
+  bool _started = false;
+  String? _name;
+
+  @override
+  Widget build(BuildContext context) {
+    final name = _name;
+
+    if (name != null) {
+      return HomeScreen(name: name);
+    }
+
+    if (_started) {
+      return NameFormScreen(
+        onSubmit: (value) {
+          setState(() {
+            _name = value;
+          });
+        },
+      );
+    }
+
+    return WelcomeScreen(
+      onGetStarted: () {
+        setState(() {
+          _started = true;
+        });
+      },
+    );
+  }
+}
